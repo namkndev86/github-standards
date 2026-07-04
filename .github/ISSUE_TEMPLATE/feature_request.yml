@@ -1,0 +1,65 @@
+name: "✨ Feature Request"
+description: "Submit a suggestion for a new feature or improvement to this project."
+title: "[Feature]: "
+labels: ["✨ feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We appreciate your feedback and ideas! Please fill out the form below to propose a new feature or improvement.
+  
+  - type: input
+    id: summary
+    attributes:
+      label: "Summary"
+      description: "A clear and concise summary of the proposed feature."
+      placeholder: "e.g., Add light/dark mode theme switcher"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Is your feature request related to a problem?"
+      description: "A clear and concise description of what the problem is. (e.g., I'm frustrated when...)"
+      placeholder: "e.g., Using the application at night strains my eyes because the theme is always bright."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: "Describe the solution you'd like"
+      description: "A clear and concise description of what you want to happen."
+      placeholder: "e.g., Implement a toggle button in the header that switches between light and dark themes, persisting the preference in localStorage."
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Describe alternatives you've considered"
+      description: "A clear and concise description of any alternative solutions or features you've considered."
+      placeholder: "e.g., Using OS media queries only, without a manual toggle."
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: "Additional Context"
+      description: "Any other context, mockups, or screenshots of the feature request here."
+      placeholder: "Mockups, links, or UI designs."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "Validation Checklist"
+      description: "Please confirm the following before submitting."
+      options:
+        - label: "I have searched the existing issues to ensure this feature has not already been requested."
+          required: true
+        - label: "This is a feature request, not a support request or bug report."
+          required: true

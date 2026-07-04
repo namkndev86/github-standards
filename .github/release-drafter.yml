@@ -1,0 +1,65 @@
+# Release Drafter Configuration
+# Reference: https://github.com/release-drafter/release-drafter/blob/master/README.md
+
+name-template: 'v$RESOLVED_VERSION'
+tag-template: 'v$RESOLVED_VERSION'
+
+categories:
+  - title: '✨ Features'
+    labels:
+      - '✨ feature'
+  - title: '🐛 Bug Fixes'
+    labels:
+      - '🐛 bug'
+      - '🔥 hotfix'
+  - title: '🔒 Security Updates'
+    labels:
+      - '🔒 security'
+  - title: '⚡ Performance'
+    labels:
+      - '⚡ performance'
+  - title: '♻ Refactoring'
+    labels:
+      - '♻ refactor'
+  - title: '🎨 UI & Animations'
+    labels:
+      - '🎨 ui'
+      - '🎬 animation'
+      - '✨ micro-interaction'
+  - title: '📚 Documentation'
+    labels:
+      - '📚 documentation'
+  - title: '🧪 Testing'
+    labels:
+      - '🧪 testing'
+  - title: '🚀 Deployment & Infra'
+    labels:
+      - '🚀 deployment'
+  - title: '🏷 Chores & Maintenance'
+    labels:
+      - '🏷 chore'
+
+change-template: '- $TITLE (#$NUMBER) @$AUTHOR'
+change-title-escapes: '\<*_&'
+
+version-resolver:
+  major:
+    labels:
+      - 'major'
+      - 'breaking'
+  minor:
+    labels:
+      - '✨ feature'
+  patch:
+    labels:
+      - '🐛 bug'
+      - '🔥 hotfix'
+      - '♻ refactor'
+      - '⚡ performance'
+      - '🔒 security'
+  default: patch
+
+template: |
+  ## What's Changed
+
+  $CHANGES

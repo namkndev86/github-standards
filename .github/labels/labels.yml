@@ -1,0 +1,103 @@
+# Labels configuration for EndBug/label-sync
+
+- name: "✨ feature"
+  color: "a2eeef"
+  description: "New feature or request"
+
+- name: "🐛 bug"
+  color: "d73a4a"
+  description: "Something isn't working as expected"
+
+- name: "🔥 hotfix"
+  color: "e99695"
+  description: "Critical bug fix that needs immediate deployment"
+
+- name: "♻ refactor"
+  color: "1d76db"
+  description: "Code change that neither fixes a bug nor adds a feature"
+
+- name: "⚡ performance"
+  color: "8f52f8"
+  description: "Code change that improves performance"
+
+- name: "🔒 security"
+  color: "e11d21"
+  description: "Vulnerability fix or security improvement"
+
+- name: "📚 documentation"
+  color: "0075ca"
+  description: "Improvements or additions to documentation"
+
+- name: "🎨 ui"
+  color: "bfdadc"
+  description: "Visual design or styling changes"
+
+- name: "🎬 animation"
+  color: "fef2c0"
+  description: "Page transitions or element animations"
+
+- name: "✨ micro-interaction"
+  color: "c5def5"
+  description: "Interactive visual feedback details"
+
+- name: "💻 frontend"
+  color: "f9d0c4"
+  description: "Client-side code changes"
+
+- name: "⚙ backend"
+  color: "cfd3d7"
+  description: "Server-side code changes"
+
+- name: "🗄 database"
+  color: "bfd4f2"
+  description: "Database schema or query changes"
+
+- name: "🌍 i18n"
+  color: "d4c5f9"
+  description: "Internationalization and translation changes"
+
+- name: "🧪 testing"
+  color: "fbca04"
+  description: "Adding missing tests or correcting existing tests"
+
+- name: "🚀 deployment"
+  color: "0e8a16"
+  description: "Deployment pipeline, infrastructure, or release changes"
+
+- name: "🏷 chore"
+  color: "b60205"
+  description: "Other changes that don't modify src or test files"
+
+# Priorities
+- name: "🟢 priority: low"
+  color: "c2e0c6"
+  description: "Low priority issue or task"
+
+- name: "🟡 priority: medium"
+  color: "fef2c0"
+  description: "Medium priority issue or task"
+
+- name: "🟠 priority: high"
+  color: "f8a978"
+  description: "High priority issue or task"
+
+- name: "🔴 priority: critical"
+  color: "e11d21"
+  description: "Critical priority issue or task needing immediate attention"
+
+# Statuses
+- name: "🚧 status: in-progress"
+  color: "fef2c0"
+  description: "Work on this is actively underway"
+
+- name: "👀 status: needs-review"
+  color: "c5def5"
+  description: "Ready for code review or design feedback"
+
+- name: "✅ status: ready"
+  color: "0e8a16"
+  description: "Reviewed, approved, and ready to merge or deploy"
+
+- name: "🚫 status: blocked"
+  color: "b60205"
+  description: "Progress is blocked by an external dependency or decision"

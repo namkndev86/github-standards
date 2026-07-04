@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "💬 Discussions"
+    url: "https://github.com/your-org/your-repo/discussions"
+    about: "For Q&A, ideas, and general community discussions."
+  - name: "🔒 Security Vulnerability"
+    url: "https://github.com/your-org/your-repo/security/policy"
+    about: "If you found a security vulnerability, please report it via the Security Policy."

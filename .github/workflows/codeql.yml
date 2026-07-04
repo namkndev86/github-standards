@@ -1,0 +1,54 @@
+# GitHub Action for CodeQL Semantic Security Scanning
+# Docs: https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/configuring-code-scanning
+
+name: "Security Scanning (CodeQL)"
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  schedule:
+    - cron: '30 18 * * 4' # Runs every Thursday at 18:30 UTC
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+  security-events: write
+
+jobs:
+  analyze:
+    name: Analyze
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        # Supported languages: cpp, csharp, go, java, javascript, python, ruby, swift
+        # For this template, we check javascript/typescript by default.
+        language: [ 'javascript' ]
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Initializes the CodeQL tools for scanning.
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          # If you wish to specify custom queries, you can do so here:
+          # queries: security-extended,security-and-quality
+
+      # Autobuild attempts to build any compiled languages.
+      # If this step fails, replace it with manual compilation steps.
+      - name: Autobuild
+        uses: github/github-codeql-action/autobuild@v3
+        # Ignore error if there are no compiled languages or autobuild is not needed
+        continue-on-error: true
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{matrix.language}}"

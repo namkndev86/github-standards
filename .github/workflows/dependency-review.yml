@@ -1,0 +1,32 @@
+# GitHub Action for Dependency Review (Vulnerability Scanning on PRs)
+# Docs: https://github.com/actions/dependency-review-action
+
+name: "Dependency Review"
+
+on:
+  pull_request:
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - "yarn.lock"
+      - "pnpm-lock.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-review:
+    name: Dependency Review
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Dependency Review
+        uses: actions/dependency-review-action@v4
+        with:
+          # Fail the build if any dependencies have critical/high vulnerabilities
+          fail-on-severity: high
+          # Check licenses of newly introduced packages (optional)
+          # allow-licenses: MIT, Apache-2.0, BSD-3-Clause

@@ -1,0 +1,55 @@
+# GitHub Action to automatically mark and close inactive issues and PRs
+# Docs: https://github.com/actions/stale
+
+name: "Stale Items Manager"
+
+on:
+  schedule:
+    # Run everyday at midnight UTC
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mark and Close Stale Issues & PRs
+        uses: actions/stale@v9
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          
+          # Configuration limits
+          days-before-issue-stale: 30
+          days-before-pr-stale: 30
+          days-before-issue-close: 7
+          days-before-pr-close: 7
+
+          # Messages
+          stale-issue-message: >
+            This issue has been automatically marked as stale because it has not had
+            recent activity. It will be closed if no further activity occurs. Thank you
+            for your contributions!
+          stale-pr-message: >
+            This pull request has been automatically marked as stale because it has not had
+            recent activity. It will be closed if no further activity occurs. Thank you
+            for your contributions!
+          close-issue-message: >
+            This issue has been closed due to inactivity. If this is still a problem,
+            please feel free to open a new issue.
+          close-pr-message: >
+            This pull request has been closed due to inactivity.
+
+          # Labels
+          stale-issue-label: "stale"
+          stale-pr-label: "stale"
+
+          # Exemptions based on our custom statuses
+          exempt-issue-labels: "🚧 status: in-progress,🚫 status: blocked"
+          exempt-pr-labels: "🚧 status: in-progress,🚫 status: blocked"
+          
+          # Operations per run to avoid rate limits
+          operations-per-run: 50

@@ -1,0 +1,57 @@
+name: "📋 Task"
+description: "Track internal chores, refactoring, maintenance, or specific pipeline tasks."
+title: "[Task]: "
+labels: ["🏷 chore"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to track specific internal development tasks, chores, or maintenance items.
+  
+  - type: input
+    id: summary
+    attributes:
+      label: "Task Summary"
+      description: "A short, actionable description of the task."
+      placeholder: "e.g., Update node types to version 20"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Task Description"
+      description: "Provide details on what needs to be accomplished and why."
+      placeholder: "e.g., We need to update our node types package to prevent type assertion errors in..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "Acceptance Criteria"
+      description: "Define the checklist that must be completed for this task to be considered done."
+      value: |
+        - [ ] Node types package upgraded to v20.x.x
+        - [ ] Run `npm run build` and ensure no type errors
+        - [ ] Validate runtime compatibility in local env
+    validations:
+      required: true
+
+  - type: textarea
+    id: technical-details
+    attributes:
+      label: "Implementation Details"
+      description: "Detail any specific architectural choices, files to modify, or technical patterns to follow."
+      placeholder: "e.g., Check package.json and update @types/node, then run npm install."
+    validations:
+      required: false
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Dependencies & Blockers"
+      description: "List any PRs, issues, or releases that this task depends on."
+      placeholder: "e.g., Blocked by #123"
+    validations:
+      required: false

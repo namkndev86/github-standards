@@ -1,0 +1,55 @@
+# Dependabot configuration file
+# For details, see: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+version: 2
+updates:
+  # Enable version updates for npm dependencies
+  - package-ecosystem: "npm"
+    directory: "/" # Root directory, can be updated via bootstrap for sub-directories
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+      timezone: "America/New_York"
+    open-pull-requests-limit: 10
+    labels:
+      - "🏷 chore"
+      - "🧪 testing"
+    # Group dependencies to reduce pull request noise
+    groups:
+      production-dependencies:
+        applies-to: "version-updates"
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "@types/*"
+          - "eslint*"
+          - "prettier*"
+          - "jest*"
+          - "vitest*"
+      development-dependencies:
+        applies-to: "version-updates"
+        patterns:
+          - "@types/*"
+          - "eslint*"
+          - "prettier*"
+          - "jest*"
+          - "vitest*"
+
+  # Enable version updates for GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+      timezone: "America/New_York"
+    open-pull-requests-limit: 5
+    labels:
+      - "🏷 chore"
+      - "🚀 deployment"
+    groups:
+      github-actions:
+        applies-to: "version-updates"
+        patterns:
+          - "*"

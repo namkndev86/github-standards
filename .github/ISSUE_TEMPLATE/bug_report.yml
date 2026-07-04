@@ -1,0 +1,81 @@
+name: "🐛 Bug Report"
+description: "File a structured bug report to help us identify and fix issues."
+title: "[Bug]: "
+labels: ["🐛 bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this bug! Please fill out the form below as completely as possible to help us resolve the issue quickly.
+  
+  - type: input
+    id: summary
+    attributes:
+      label: "Summary"
+      description: "A clear and concise description of what the bug is."
+      placeholder: "e.g., Application crashes when clicking the Profile tab"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to Reproduce"
+      description: "Steps to reproduce the behavior. Please be as detailed as possible."
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. Scroll down to '...'
+        4. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected Behavior"
+      description: "A clear and concise description of what you expected to happen."
+      placeholder: "e.g., The profile page should load and display user details."
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Actual Behavior"
+      description: "What actually happens."
+      placeholder: "e.g., The screen turns white and the console shows a TypeError."
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Environment Details"
+      description: "Please specify the environment where you encountered the bug."
+      value: |
+        - OS: [e.g., macOS Sonoma, Ubuntu 22.04]
+        - Browser/Runtime: [e.g., Chrome 120, Node.js v20]
+        - SDK/Framework Version: [e.g., React v18, Next.js v14]
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs-screenshots
+    attributes:
+      label: "Additional Context, Logs, or Screenshots"
+      description: "Add any other context, stack traces, console logs, or screenshots about the problem here."
+      placeholder: "Drag and drop logs or images here."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "Validation Checklist"
+      description: "Please confirm the following before submitting."
+      options:
+        - label: "I have searched the existing issues to ensure this bug has not already been reported."
+          required: true
+        - label: "I am using the latest version of the repository/package."
+          required: true

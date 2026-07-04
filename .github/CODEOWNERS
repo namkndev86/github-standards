@@ -1,0 +1,46 @@
+# GitHub CODEOWNERS Template
+# This file defines who owns specific paths in the repository.
+# Ownership rules are evaluated from top to bottom; the last matching pattern takes precedence.
+#
+# Rules:
+# - Paths are relative to the repository root.
+# - `@username` or `@org/team-name` specify ownership.
+# - If multiple owners are listed, any of them can approve a PR.
+#
+# For more info, see: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# ---------------------------------------------------------
+# Global Owners (Fallback)
+# ---------------------------------------------------------
+# By default, everything is owned by the main maintainers or team.
+# Replace @username-placeholder with your actual username or GitHub organization team.
+*       @username-placeholder
+
+# ---------------------------------------------------------
+# Infrastructure & CI/CD Config
+# ---------------------------------------------------------
+# Workflows, dependencies, and settings are owned by DevOps or Lead Maintainers.
+/.github/workflows/     @username-placeholder
+/dependabot.yml         @username-placeholder
+/scripts/               @username-placeholder
+
+# ---------------------------------------------------------
+# Documentation
+# ---------------------------------------------------------
+# Technical writers or product owners can own documentation.
+/docs/                  @username-placeholder
+/README.md              @username-placeholder
+/CONTRIBUTING.md        @username-placeholder
+/SECURITY.md            @username-placeholder
+
+# ---------------------------------------------------------
+# Frontend Components (Example Layout)
+# ---------------------------------------------------------
+# /src/frontend/          @org/frontend-team
+# /packages/ui/           @org/ui-designers
+
+# ---------------------------------------------------------
+# Backend Components (Example Layout)
+# ---------------------------------------------------------
+# /src/backend/           @org/backend-team
+# /db/migrations/         @org/db-admins

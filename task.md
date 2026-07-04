@@ -1,0 +1,48 @@
+# Task: Build the GitHub Standards Toolkit
+
+- [x] Create repository structure (directories)
+- [x] Create labels configuration (`.github/labels/labels.yml`)
+- [x] Create GitHub Issue Forms and configurations (`.github/ISSUE_TEMPLATE/`)
+  - [x] `config.yml`
+  - [x] `bug_report.yml`
+  - [x] `feature_request.yml`
+  - [x] `task.yml`
+- [x] Create Pull Request Template (`.github/PULL_REQUEST_TEMPLATE.md`)
+- [x] Create CODEOWNERS (`.github/CODEOWNERS`)
+- [x] Create Dependabot configuration (`.github/dependabot.yml`)
+- [x] Create GitHub Action Workflows (`.github/workflows/`)
+  - [x] `sync-labels.yml`
+  - [x] `pr-title.yml`
+  - [x] `release-drafter.yml`
+  - [x] `stale.yml`
+  - [x] `codeql.yml`
+  - [x] `dependency-review.yml`
+  - [x] `ci-template.yml`
+- [x] Create Templates (`templates/`)
+  - [x] `SECURITY.md`
+  - [x] `CONTRIBUTING.md`
+  - [x] `CODE_OF_CONDUCT.md`
+  - [x] `LICENSE.md`
+  - [x] `README.template.md`
+- [x] Create Bootstrap and verification scripts (`scripts/`)
+  - [x] `bootstrap.sh`
+  - [x] `install.sh`
+  - [x] `verify.sh`
+- [x] Create Documentation files (`docs/`)
+  - [x] `getting-started.md`
+  - [x] `labels.md`
+  - [x] `issue-forms.md`
+  - [x] `workflows.md`
+  - [x] `templates.md`
+  - [x] `bootstrap.md`
+  - [x] `customization.md`
+- [x] Create Integration Examples (`examples/`)
+  - [x] `nextjs`
+  - [x] `react`
+  - [x] `nestjs`
+  - [x] `monorepo`
+- [x] Create top-level files
+  - [x] `CHANGELOG.md`
+  - [x] `LICENSE`
+  - [x] `README.md`
+- [x] Verify the repository standards, script execution, and YAML formats

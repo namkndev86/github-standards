@@ -1,0 +1,33 @@
+# GitHub Action to synchronize labels automatically
+# Docs: https://github.com/EndBug/label-sync
+
+name: "Sync Labels"
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - ".github/labels/labels.yml"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  sync:
+    name: Run Label Sync
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Sync Labels
+        uses: EndBug/label-sync@v2
+        with:
+          config-file: .github/labels/labels.yml
+          # Set to true if you want to delete any labels that are not defined in labels.yml
+          delete-other-labels: false
+          # Token to use for api calls (default secrets.GITHUB_TOKEN works for normal repos)
+          token: ${{ secrets.GITHUB_TOKEN }}
